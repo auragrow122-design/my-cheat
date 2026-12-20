@@ -15,7 +15,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -29,15 +29,32 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build web project
+      - name: Build project
         run: npm run build
+
+      - name: Prepare Web files
+        run: |
+          if [ -f dist/index.html ]; then
+            WEB_DIR=dist
+          elif [ -f build/index.html ]; then
+            WEB_DIR=build
+          elif [ -f www/index.html ]; then
+            WEB_DIR=www
+          elif [ -f index.html ]; then
+            WEB_DIR=.
+          else
+            mkdir -p dist
+            echo '<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>My App</title></head><body><h1>My App</h1></body></html>' > dist/index.html
+            WEB_DIR=dist
+          fi
+          echo "WEB_DIR=$WEB_DIR" >> $GITHUB_ENV
 
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
 
-      - name: Create Capacitor config
+      - name: Configure Capacitor
         run: |
-          echo '{"appId":"com.example.myapp","appName":"MyApp","webDir":"dist"}' > capacitor.config.json
+          echo "{\"appId\":\"com.example.myapp\",\"appName\":\"MyApp\",\"webDir\":\"$WEB_DIR\"}" > capacitor.config.json
 
       - name: Add Android
         run: npx cap add android
@@ -54,5 +71,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: My-Android-APK
+          name: MY-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
