@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.nikarho.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "InGameOverlayRendererMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

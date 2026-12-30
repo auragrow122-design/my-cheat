@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "nikarho-client",
+  "version": "${version}",
+  "name": "NIKARHO-Client",
+  "description": "Стеклянный клиент для Minecraft 1.21.1 Fabric: TriggerBot, ESP, реальная оптимизация FPS, новогодние одежды и раздельные РП.",
+  "authors": [
+    "NIKARHO"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.nikarho.client.NikarhoClient"
+    ]
+  },
+  "mixins": [
+    "nikarho.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

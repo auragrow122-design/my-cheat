@@ -1,34 +1,17 @@
-# REvengeBS
+# NIKARHO-Client (Minecraft 1.21.1 Fabric)
 
-Frida agent for Brawl Stars 68.250 on Android arm64
+Готовый проект для автоматической сборки **`nikarho-client-1.0.0.jar`** через GitHub Actions.
 
-## Build
+## Как получить .jar через GitHub:
+1. Создайте новый репозиторий на GitHub (например `NIKARHO-Client`).
+2. Загрузите все файлы из этого архива (включая папку `.github/workflows/build.yml`).
+3. Откройте вкладку **Actions** в репозитории → выберите последний запуск **Build NIKARHO-Client (.jar)** → скачайте артефакт **NIKARHO-Client-1.21.1-fabric** (`.jar`).
+4. Поместите `.jar` вместе с **Fabric API 1.21.1** в папку `.minecraft/mods`.
+5. В игре нажмите **Right Shift**, чтобы открыть стеклянный GUI!
 
-Requires Node.js 22 or later
-
-```sh
-npm ci
-npm run build
-```
-
-Load `dist/agent.js` with your Frida host
-
-## Usage
-
-```python
-agent = script.exports_sync
-agent.start()
-agent.setautododgeopts({'reactionSpeed': 70, 'directionPrecision': 64})
-agent.togglefeature('autododge', True)
-agent.prepareUnload()  # wait for this before calling script.unload()
-```
-
-Features: aimbot, autododge, ESP, spinner, killaura, camera, pins, sprays,
-spec, BrawlTV, chatspam, FPS, FPS unlock, gradients, holdshoot,
-speedhack and endpoint detection
-
-Use `set<feature>opts(options)` or `configure(name, options)` to change settings
-`status()` returns the agent state and `stop()` shuts it down
-`listgradients()` lists available gradients and `setdebug(True)` enables logging
-
-[Discord](https://discord.gg/ZksZaUeDbW) · [License](LICENSE)
+## Включённые модули:
+- **TriggerBot** — легитный удар по кулдауну с настройкой задержки и проверки оружия.
+- **ESP** — 3D обводка игроков через `RenderLayer.getLines()`.
+- **Optimization** — реально применяет и сохраняет `options.txt` (Minecraft 1.21.1).
+- **Одежды (New Year)** — 5 новогодних скинов (можно скачать PNG 64x64 из веб-студии).
+- **РП (раздельно)** — Мечи, Броня и Тотемы настраиваются и экспортируются отдельно (`pack_format: 34`).
